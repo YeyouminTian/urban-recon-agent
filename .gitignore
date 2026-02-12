@@ -1,0 +1,35 @@
+# Configuration files (contains sensitive API keys)
+config.yaml
+
+# Output directory
+output/
+
+# Large data files
+block_poi_list.csv
+
+# System prompts (internal use)
+系统提示词.txt
+
+# Log files
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+.venv
+
+# IDE files
+.vscode/
+.idea/
+
+# Jupyter Notebook
+.ipynb_checkpoints/

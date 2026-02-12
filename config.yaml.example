@@ -1,0 +1,22 @@
+# === LLM 配置（阶段一、阶段三使用，相同API Key，60 QPS限制）===
+llm:
+  api_key: "YOUR_BAIDU_QIANFAN_API_KEY"        # 请替换为您的百度千帆API Key
+  base_url: "https://qianfan.baidubce.com"
+  classification_model: "deepseek-v3.2"        # 阶段一：分类与搜索语句构造
+  synthesis_model: "deepseek-v3.2"             # 阶段三：结果综合与报告生成
+
+# === 搜索 API 配置（阶段二使用，3 QPS限制）===
+search:
+  api_key: "YOUR_BAIDU_QIANFAN_API_KEY"        # 请替换为您的百度千帆API Key
+  api_url: "https://qianfan.baidubce.com/v2/ai_search/web_search"
+  recency_filter: "year"                       # 可选: week, month, semiyear, year
+  top_k: 10                                    # 每次搜索返回的网页结果数量（最大50）
+
+# === Agent 运行参数 ===
+agent:
+  max_search_count: 10
+  concurrency: 3                               # 搜索并发数（应≤3以匹配QPS限制）
+  input_file_path: "./block_poi_list.csv"
+  output_file_path: "./output/final_report.json"
+  intermediate_dir: "./output/"                # 中间结果存储目录
+  auto_resume: false                           # 自动恢复：true=自动使用已有结果，false=询问用户
